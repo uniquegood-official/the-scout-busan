@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>더 스카우트 in 부산</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ========== HOOK PAGE ========== -->
+  <section id="hook-page" class="hook-page">
+    <div class="scanlines"></div>
+    <div class="noise-overlay"></div>
+
+    <!-- Placeholder for background video -->
+    <div class="hook-video-bg">
+      <video autoplay muted loop playsinline id="hook-video">
+        <!-- <source src="assets/hook-video.mp4" type="video/mp4"> -->
+      </video>
+      <div class="video-fallback"></div>
+    </div>
+
+    <div class="hook-content">
+      <div class="hook-logo glitch" data-text="THE SCOUT">THE SCOUT</div>
+      <div class="hook-subtitle">in BUSAN</div>
+
+      <div class="hook-transmission">
+        <span class="blink-cursor"></span>
+        <p class="typewriter" id="hook-typewriter"></p>
+      </div>
+
+      <button class="hook-enter-btn" id="hook-enter-btn">
+        <span class="btn-scanline"></span>
+        <span class="btn-text">[ 입장하기 ]</span>
+      </button>
+
+      <p class="hook-warning">CLASSIFIED // AUTHORIZED PERSONNEL ONLY</p>
+    </div>
+  </section>
+
+  <!-- ========== MAIN PAGE ========== -->
+  <section id="main-page" class="main-page hidden">
+
+    <!-- Top Bar -->
+    <nav class="top-bar">
+      <div class="top-bar-inner">
+        <div class="top-bar-logo">THE SCOUT <span class="accent">BUSAN</span></div>
+        <button class="top-bar-cta" onclick="scrollToPurchase()">참가 신청</button>
+      </div>
+    </nav>
+
+    <!-- Hero / Key Visual -->
+    <header class="hero-section">
+      <div class="hero-scanlines"></div>
+      <div class="hero-content">
+        <div class="hero-badge">2025 NEW MISSION</div>
+        <h1 class="hero-title glitch" data-text="더 스카우트">더 스카우트</h1>
+        <h2 class="hero-location">in BUSAN</h2>
+        <p class="hero-tagline">부산 전역이 당신의 작전 구역이 된다</p>
+        <div class="hero-date">2025.00.00 — 00.00</div>
+      </div>
+    </header>
+
+    <!-- 4-Split Benefits (Main Page) -->
+    <section class="benefits-grid" id="benefits-section">
+      <h3 class="benefits-heading">전보다 더 강력해진 추가 혜택</h3>
+      <div class="benefits-cards">
+        <div class="benefit-card">
+          <div class="benefit-text">
+            <strong>부산 전역이 무대</strong>
+            <span>해운대, 광안리, 감천문화마을 등 부산 랜드마크를 넘나드는 몰입형 미션</span>
+          </div>
+          <div class="benefit-icon">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="28" stroke="#00FC0B" stroke-width="2"/>
+              <path d="M32 8 L32 32 L48 44" stroke="#00FC0B" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="32" cy="32" r="3" fill="#00FC0B"/>
+            </svg>
+          </div>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-text">
+            <strong>2인~6인 팀 플레이</strong>
+            <span>팀원과 함께하는 전략적 미션 수행 협동 플레이</span>
+          </div>
+          <div class="benefit-icon benefit-icon-people">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="22" cy="20" r="8" stroke="#00FC0B" stroke-width="2"/>
+              <circle cx="42" cy="20" r="8" stroke="#00FC0B" stroke-width="2"/>
+              <path d="M8 52c0-10 6-16 14-16h4c8 0 14 6 14 16" stroke="#00FC0B" stroke-width="2"/>
+              <path d="M28 52c0-10 6-16 14-16h4c8 0 14 6 14 16" stroke="#00FC0B" stroke-width="2"/>
+            </svg>
+          </div>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-text">
+            <strong>성수 대비 200% 스케일 UP</strong>
+            <span>더 넓은 무대, 더 깊은 세계관, 더 많은 미션</span>
+          </div>
+          <div class="benefit-icon">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 52 L12 28 L22 28 L22 52" stroke="#00FC0B" stroke-width="2"/>
+              <path d="M27 52 L27 20 L37 20 L37 52" stroke="#00FC0B" stroke-width="2"/>
+              <path d="M42 52 L42 12 L52 12 L52 52" stroke="#00FC0B" stroke-width="2"/>
+              <path d="M8 52 L56 52" stroke="#00FC0B" stroke-width="2"/>
+            </svg>
+          </div>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-text">
+            <strong>얼리버드 특별 할인</strong>
+            <span>사전 예약 시 최대 30% 할인 + 스페셜 미션 키트 제공</span>
+          </div>
+          <div class="benefit-icon">
+            <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="32" cy="32" r="20" stroke="#00FC0B" stroke-width="2"/>
+              <text x="32" y="38" text-anchor="middle" fill="#00FC0B" font-size="20" font-weight="bold">%</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Index Navigation -->
+    <nav class="index-nav" id="index-nav">
+      <div class="index-nav-inner">
+        <button class="index-link active" data-target="section-overview">01 개요</button>
+        <button class="index-link" data-target="section-howto">02 플레이 방법</button>
+        <button class="index-link" data-target="section-pricing">03 가격 및 혜택</button>
+        <button class="index-link" data-target="section-reviews">04 후기</button>
+        <button class="index-link" data-target="section-faq">05 Q&A</button>
+      </div>
+    </nav>
+
+    <!-- Section 1: Overview / Worldbuilding -->
+    <section class="content-section" id="section-overview">
+      <button class="section-header" data-section="overview">
+        <span class="section-number">01</span>
+        <span class="section-title">개요 — 세계관</span>
+        <span class="section-toggle">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </button>
+      <div class="section-body open" id="overview-body">
+        <div class="worldview-container">
+          <div class="worldview-visual">
+            <div class="terminal-window">
+              <div class="terminal-header">
+                <span class="terminal-dot red"></span>
+                <span class="terminal-dot yellow"></span>
+                <span class="terminal-dot green"></span>
+                <span class="terminal-title">R.E.S. OPERATION BRIEFING</span>
+              </div>
+              <div class="terminal-body">
+                <p class="terminal-line"><span class="terminal-prompt">$</span> OPERATION: <span class="accent">해운대 프로토콜</span></p>
+                <p class="terminal-line"><span class="terminal-prompt">$</span> LOCATION: <span class="accent">부산광역시 전역</span></p>
+                <p class="terminal-line"><span class="terminal-prompt">$</span> STATUS: <span class="warning">ACTIVE</span></p>
+                <p class="terminal-line"><span class="terminal-prompt">$</span> THREAT LEVEL: <span class="danger">CRITICAL</span></p>
+              </div>
+            </div>
+          </div>
+          <div class="worldview-text">
+            <p class="worldview-intro">비밀 조직 R.E.S.의 부산 지부에 긴급 보고가 접수되었습니다.</p>
+            <p>성수에서의 작전이 성공적으로 마무리된 직후, 부산 전역에서 의문의 신호가 포착되었습니다. 해운대 해안선을 따라 암호화된 메시지가 발견되고, 광안대교 인근에서 정체불명의 조직이 움직이기 시작했습니다.</p>
+            <p>당신은 R.E.S.의 정예 요원으로서, 부산에 잠입하여 이 미스터리를 풀어야 합니다. 부산의 골목골목, 랜드마크 곳곳에 숨겨진 단서를 찾아 조직의 음모를 저지하십시오.</p>
+            <p class="worldview-highlight">이번 작전의 무대는 — 부산 전역입니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: How to Play -->
+    <section class="content-section" id="section-howto">
+      <button class="section-header" data-section="howto">
+        <span class="section-number">02</span>
+        <span class="section-title">플레이 방법</span>
+        <span class="section-toggle">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </button>
+      <div class="section-body" id="howto-body">
+        <div class="steps-container">
+          <div class="step-card">
+            <div class="step-number">STEP 01</div>
+            <div class="step-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <rect x="8" y="4" width="32" height="40" rx="4" stroke="#00FC0B" stroke-width="2"/>
+                <circle cx="24" cy="38" r="2" fill="#00FC0B"/>
+                <line x1="14" y1="12" x2="34" y2="12" stroke="#00FC0B" stroke-width="1.5"/>
+                <line x1="14" y1="18" x2="28" y2="18" stroke="#00FC0B" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <h4>티켓 구매 & 팀 구성</h4>
+            <p>온라인에서 티켓을 구매하고, 2~6인의 팀을 구성하세요.</p>
+          </div>
+          <div class="step-arrow">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M5 12h14m-4-4l4 4-4 4" stroke="#00FC0B" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="step-card">
+            <div class="step-number">STEP 02</div>
+            <div class="step-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="18" stroke="#00FC0B" stroke-width="2"/>
+                <path d="M24 12v12l8 8" stroke="#00FC0B" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <h4>현장 도착 & 브리핑</h4>
+            <p>지정된 시간에 출발 지점에 도착하면 미션 브리핑이 시작됩니다.</p>
+          </div>
+          <div class="step-arrow">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M5 12h14m-4-4l4 4-4 4" stroke="#00FC0B" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="step-card">
+            <div class="step-number">STEP 03</div>
+            <div class="step-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path d="M24 4l6 8h12l-6 8 4 12-10-4-10 4 4-12-6-8h12z" stroke="#00FC0B" stroke-width="2" fill="none"/>
+              </svg>
+            </div>
+            <h4>미션 수행</h4>
+            <p>부산 곳곳에 숨겨진 단서를 찾고 미션을 해결하세요. 스마트폰이 당신의 장비입니다.</p>
+          </div>
+          <div class="step-arrow">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M5 12h14m-4-4l4 4-4 4" stroke="#00FC0B" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="step-card">
+            <div class="step-number">STEP 04</div>
+            <div class="step-icon">
+              <svg viewBox="0 0 48 48" fill="none">
+                <path d="M8 24l12 12 20-20" stroke="#00FC0B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <h4>작전 완료</h4>
+            <p>모든 미션을 완료하고 최종 보고서를 제출하면 작전이 종료됩니다.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Pricing -->
+    <section class="content-section" id="section-pricing">
+      <button class="section-header" data-section="pricing">
+        <span class="section-number">03</span>
+        <span class="section-title">가격 및 혜택</span>
+        <span class="section-toggle">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </button>
+      <div class="section-body" id="pricing-body">
+        <div class="pricing-container">
+          <div class="pricing-card">
+            <div class="pricing-badge">STANDARD</div>
+            <div class="pricing-price">
+              <span class="pricing-currency">&#8361;</span>
+              <span class="pricing-amount">25,000</span>
+              <span class="pricing-unit">/ 1인</span>
+            </div>
+            <ul class="pricing-features">
+              <li>기본 미션 키트 제공</li>
+              <li>약 120분 플레이타임</li>
+              <li>부산 주요 스팟 5곳 탐험</li>
+              <li>미션 완료 인증서 발급</li>
+            </ul>
+            <button class="pricing-btn" onclick="scrollToPurchase()">선택하기</button>
+          </div>
+          <div class="pricing-card featured">
+            <div class="pricing-badge">PREMIUM</div>
+            <div class="pricing-label">MOST POPULAR</div>
+            <div class="pricing-price">
+              <span class="pricing-currency">&#8361;</span>
+              <span class="pricing-amount">35,000</span>
+              <span class="pricing-unit">/ 1인</span>
+            </div>
+            <ul class="pricing-features">
+              <li>프리미엄 미션 키트 제공</li>
+              <li>약 180분 플레이타임</li>
+              <li>부산 주요 스팟 8곳 탐험</li>
+              <li>히든 미션 + 보너스 스토리</li>
+              <li>스페셜 굿즈 패키지</li>
+              <li>미션 완료 인증서 발급</li>
+            </ul>
+            <button class="pricing-btn featured-btn" onclick="scrollToPurchase()">선택하기</button>
+          </div>
+        </div>
+        <div class="pricing-note">
+          <p>* 얼리버드 할인: 사전 예약 시 최대 30% 할인 적용</p>
+          <p>* 단체 할인: 4인 이상 예약 시 인당 3,000원 추가 할인</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Reviews -->
+    <section class="content-section" id="section-reviews">
+      <button class="section-header" data-section="reviews">
+        <span class="section-number">04</span>
+        <span class="section-title">후기</span>
+        <span class="section-toggle">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </button>
+      <div class="section-body" id="reviews-body">
+        <div class="reviews-container">
+          <div class="review-card">
+            <div class="review-top">
+              <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <div class="review-tag">성수 에디션 참가자</div>
+            </div>
+            <p class="review-text">"성수에서 했을 때도 미쳤는데, 부산은 스케일이 다르다고 해서 벌써부터 기대됩니다. 바로 예약했어요!"</p>
+            <div class="review-author">
+              <span class="review-name">김**</span>
+              <span class="review-date">2025.00.00</span>
+            </div>
+          </div>
+          <div class="review-card">
+            <div class="review-top">
+              <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+              <div class="review-tag">성수 에디션 참가자</div>
+            </div>
+            <p class="review-text">"방탈출 좋아하는 사람이면 무조건 해봐야 해요. 도시 전체가 방탈출이 되는 경험은 여기밖에 없습니다."</p>
+            <div class="review-author">
+              <span class="review-name">이**</span>
+              <span class="review-date">2025.00.00</span>
+            </div>
+          </div>
+          <div class="review-card">
+            <div class="review-top">
+              <div class="review-stars">&#9733;&#9733;&#9733;&#9733;<span class="star-empty">&#9733;</span></div>
+              <div class="review-tag">성수 에디션 참가자</div>
+            </div>
+            <p class="review-text">"친구들이랑 4명이서 했는데 진짜 몰입감 장난 아니었어요. 부산에서도 꼭 하고 싶어요!"</p>
+            <div class="review-author">
+              <span class="review-name">박**</span>
+              <span class="review-date">2025.00.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: FAQ & Notice -->
+    <section class="content-section" id="section-faq">
+      <button class="section-header" data-section="faq">
+        <span class="section-number">05</span>
+        <span class="section-title">Q&A 및 유의사항</span>
+        <span class="section-toggle">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </button>
+      <div class="section-body" id="faq-body">
+        <!-- FAQ -->
+        <div class="faq-container">
+          <h4 class="faq-section-title">자주 묻는 질문</h4>
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Q. 플레이 시간은 얼마나 걸리나요?</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 5v14m-7-7h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <div class="faq-answer">
+              <p>A. 스탠다드 기준 약 120분, 프리미엄 기준 약 180분 소요됩니다. 팀의 진행 속도에 따라 다소 차이가 있을 수 있습니다.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Q. 몇 명까지 참여할 수 있나요?</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 5v14m-7-7h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <div class="faq-answer">
+              <p>A. 최소 2인부터 최대 6인까지 한 팀으로 참여할 수 있습니다. 4인 이상 시 단체 할인이 적용됩니다.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Q. 비가 오면 어떻게 되나요?</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 5v14m-7-7h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <div class="faq-answer">
+              <p>A. 우천 시에도 진행 가능하도록 실내외 미션이 적절히 배분되어 있습니다. 다만, 기상 악화가 심한 경우 일정 변경이 가능하며 별도 안내드립니다.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Q. 성수 에디션을 안 해도 참여할 수 있나요?</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 5v14m-7-7h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <div class="faq-answer">
+              <p>A. 네, 부산 에디션은 독립적인 스토리라인으로 구성되어 있어 성수 에디션 경험 여부와 관계없이 즐기실 수 있습니다.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Q. 주차는 가능한가요?</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 5v14m-7-7h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <div class="faq-answer">
+              <p>A. 출발 지점 인근 공영주차장 이용이 가능하지만, 미션 특성상 대중교통 이용을 권장합니다. 상세 주차 안내는 예약 확정 후 안내드립니다.</p>
+            </div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">
+              <span>Q. 어떤 준비물이 필요한가요?</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 5v14m-7-7h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <div class="faq-answer">
+              <p>A. 스마트폰(충전 완료), 편한 복장과 신발만 준비해 주세요. 미션 키트는 현장에서 제공됩니다.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notice -->
+        <div class="notice-container">
+          <h4 class="faq-section-title">유의사항</h4>
+          <ul class="notice-list">
+            <li>본 콘텐츠는 실외 활동을 포함하므로, 편한 복장과 운동화를 착용해 주세요.</li>
+            <li>플레이 중 안전사고에 대한 책임은 참가자 본인에게 있으며, 주최 측의 안전 수칙을 반드시 준수해 주세요.</li>
+            <li>미션 내용 및 정답의 SNS 공유, 유출은 엄격히 금지됩니다.</li>
+            <li>예약 시간에 늦을 경우 정상 진행이 어려울 수 있으니, 10분 전까지 출발 지점에 도착해 주세요.</li>
+          </ul>
+
+          <h4 class="faq-section-title">환불 규정</h4>
+          <ul class="notice-list refund">
+            <li><strong>7일 전까지:</strong> 전액 환불</li>
+            <li><strong>5~6일 전:</strong> 결제 금액의 80% 환불</li>
+            <li><strong>3~4일 전:</strong> 결제 금액의 50% 환불</li>
+            <li><strong>1~2일 전:</strong> 환불 불가</li>
+            <li><strong>당일 / 노쇼:</strong> 환불 불가</li>
+            <li>환불 요청은 고객센터 또는 예약 페이지에서 가능합니다.</li>
+            <li>천재지변 등 불가항력적 사유로 인한 취소 시 전액 환불됩니다.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Spacer for sticky CTA -->
+    <div class="bottom-spacer"></div>
+
+    <!-- Sticky Bottom CTA -->
+    <div class="sticky-cta" id="sticky-cta">
+      <div class="sticky-cta-inner">
+        <div class="sticky-cta-info">
+          <span class="sticky-cta-price">&#8361;25,000~</span>
+          <span class="sticky-cta-label">부터</span>
+        </div>
+        <button class="sticky-cta-btn" onclick="goToPurchase()">
+          <span>참가 신청하기</span>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M5 12h14m-4-4l4 4-4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PURCHASE PAGE ========== -->
+  <section id="purchase-page" class="purchase-page hidden">
+    <nav class="top-bar">
+      <div class="top-bar-inner">
+        <button class="top-bar-back" onclick="goBackToMain()">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M19 12H5m4 4l-4-4 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          돌아가기
+        </button>
+        <div class="top-bar-logo">THE SCOUT <span class="accent">BUSAN</span></div>
+      </div>
+    </nav>
+
+    <!-- 4-Split Benefits (Purchase Page) -->
+    <section class="benefits-grid purchase-benefits">
+      <h3 class="benefits-heading">더 스카우트 in 부산, 이것이 다릅니다</h3>
+      <div class="benefits-cards">
+        <div class="benefit-card">
+          <div class="benefit-text">
+            <strong>부산 전역이 무대</strong>
+            <span>해운대, 광안리, 감천문화마을 등 부산 랜드마크를 넘나드는 몰입형 미션</span>
+          </div>
+          <div class="benefit-icon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="28" stroke="#00FC0B" stroke-width="2"/>
+              <path d="M32 8 L32 32 L48 44" stroke="#00FC0B" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="32" cy="32" r="3" fill="#00FC0B"/>
+            </svg>
+          </div>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-text">
+            <strong>2인~6인 팀 플레이</strong>
+            <span>팀원과 함께하는 전략적 미션 수행 협동 플레이</span>
+          </div>
+          <div class="benefit-icon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <circle cx="22" cy="20" r="8" stroke="#00FC0B" stroke-width="2"/>
+              <circle cx="42" cy="20" r="8" stroke="#00FC0B" stroke-width="2"/>
+              <path d="M8 52c0-10 6-16 14-16h4c8 0 14 6 14 16" stroke="#00FC0B" stroke-width="2"/>
+              <path d="M28 52c0-10 6-16 14-16h4c8 0 14 6 14 16" stroke="#00FC0B" stroke-width="2"/>
+            </svg>
+          </div>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-text">
+            <strong>성수 대비 200% 스케일 UP</strong>
+            <span>더 넓은 무대, 더 깊은 세계관, 더 많은 미션</span>
+          </div>
+          <div class="benefit-icon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <path d="M12 52 L12 28 L22 28 L22 52" stroke="#00FC0B" stroke-width="2"/>
+              <path d="M27 52 L27 20 L37 20 L37 52" stroke="#00FC0B" stroke-width="2"/>
+              <path d="M42 52 L42 12 L52 12 L52 52" stroke="#00FC0B" stroke-width="2"/>
+              <path d="M8 52 L56 52" stroke="#00FC0B" stroke-width="2"/>
+            </svg>
+          </div>
+        </div>
+        <div class="benefit-card">
+          <div class="benefit-text">
+            <strong>얼리버드 특별 할인</strong>
+            <span>사전 예약 시 최대 30% 할인 + 스페셜 미션 키트 제공</span>
+          </div>
+          <div class="benefit-icon">
+            <svg viewBox="0 0 64 64" fill="none">
+              <circle cx="32" cy="32" r="20" stroke="#00FC0B" stroke-width="2"/>
+              <text x="32" y="38" text-anchor="middle" fill="#00FC0B" font-size="20" font-weight="bold">%</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Purchase Form -->
+    <div class="purchase-container">
+      <h2 class="purchase-title">참가 신청</h2>
+
+      <div class="purchase-form">
+        <div class="form-group">
+          <label class="form-label">티켓 종류 선택</label>
+          <div class="ticket-options">
+            <label class="ticket-option">
+              <input type="radio" name="ticket" value="standard" checked>
+              <div class="ticket-card">
+                <div class="ticket-name">STANDARD</div>
+                <div class="ticket-desc">기본 미션 키트 | 120분 | 5개 스팟</div>
+                <div class="ticket-price">&#8361;25,000 <span>/1인</span></div>
+              </div>
+            </label>
+            <label class="ticket-option">
+              <input type="radio" name="ticket" value="premium">
+              <div class="ticket-card">
+                <div class="ticket-badge-sm">BEST</div>
+                <div class="ticket-name">PREMIUM</div>
+                <div class="ticket-desc">프리미엄 키트 | 180분 | 8개 스팟 + 히든미션</div>
+                <div class="ticket-price">&#8361;35,000 <span>/1인</span></div>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">참가 인원</label>
+          <div class="quantity-selector">
+            <button class="qty-btn" id="qty-minus" onclick="changeQty(-1)">-</button>
+            <span class="qty-value" id="qty-value">2</span>
+            <button class="qty-btn" id="qty-plus" onclick="changeQty(1)">+</button>
+            <span class="qty-note">2~6인</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">희망 일시</label>
+          <input type="date" class="form-input" id="date-input">
+          <select class="form-input" id="time-select">
+            <option value="">시간대 선택</option>
+            <option value="10:00">10:00</option>
+            <option value="13:00">13:00</option>
+            <option value="15:00">15:00</option>
+            <option value="17:00">17:00</option>
+          </select>
+        </div>
+
+        <div class="purchase-summary">
+          <div class="summary-row">
+            <span>티켓</span>
+            <span id="summary-ticket">STANDARD x 2</span>
+          </div>
+          <div class="summary-row total">
+            <span>총 결제 금액</span>
+            <span id="summary-total">&#8361;50,000</span>
+          </div>
+        </div>
+
+        <button class="purchase-btn" id="purchase-btn">
+          <span>결제하기</span>
+        </button>
+
+        <p class="purchase-notice">결제 완료 후 카카오톡으로 상세 안내가 발송됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
